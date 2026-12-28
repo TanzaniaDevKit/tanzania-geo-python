@@ -10,7 +10,7 @@ tests, documentation, and integrations built on this package.
 |---|---|
 | Report a bug in this package | Open an issue with the *Bug report* template |
 | Suggest an improvement or a new feature | Open an issue with the *Feature request* template |
-| Report a wrong, missing or misplaced place name | Open a *Data correction* issue in the `tanzania-geo-data` repository |
+| Report a wrong, missing or misplaced place name | Open a _Data correction_ issue in [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose) |
 | Fix or add something yourself | Open a pull request; the sections below say what it needs |
 | Report a security problem | Follow [SECURITY.md](SECURITY.md); do not open a public issue |
 

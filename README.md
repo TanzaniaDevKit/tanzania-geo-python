@@ -3,8 +3,9 @@
 **Geographical data made simple.** Tanzania's regions, districts and wards as an
 offline, typed lookup library for Python.
 
-Part of **TanzaniaGeo**, a free, community-driven developer project that provides
-consistent, developer-friendly geographical data for Tanzania. Created by Fikiri SM.
+Part of [**TanzaniaGeo**](https://github.com/TanzaniaDevKit), a free,
+community-driven developer project that provides consistent, developer-friendly
+geographical data for Tanzania. Created by Fikiri SM.
 
 - 31 regions, 154 districts, 4,080 wards, embedded in the package
 - No network, no database, no dependencies
@@ -12,7 +13,7 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 - Python 3.10 and later
 
 > **Status: 0.1.0 draft — not published to PyPI.** Until the first release,
-> install it from a clone of this repository; see [Install](#install).
+> install it from GitHub; see [Install](#install).
 >
 > This package provides **offline lookup**. It is not government verification or
 > an official register of administrative areas; see
@@ -20,14 +21,15 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 
 ## Install
 
-`tanzania-geo` is not on PyPI yet. Until its first release, install it from a
-clone of this repository:
+`tanzania-geo` is not on PyPI yet. Until its first release, install it from
+GitHub:
 
 ```bash
-pip install ../tanzania-geo-python
+pip install "git+https://github.com/TanzaniaDevKit/tanzania-geo-python.git"
 ```
 
-After the first release the command will be:
+That installs the current `main` branch. After the first release the command
+will be:
 
 ```bash
 pip install tanzania-geo
@@ -327,7 +329,7 @@ builds the ward records. First use is thread-safe.
 ## Data and versions
 
 This package embeds one release of the canonical TanzaniaGeo dataset, which is
-maintained in the `tanzania-geo-data` repository.
+maintained in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository.
 
 | Package | Dataset | API contract |
 |---|---|---|
@@ -341,13 +343,14 @@ get_dataset_info()
 #             country_code='TZ', record_counts=RecordCounts(regions=31, districts=154, wards=4080))
 ```
 
-Every TanzaniaGeo SDK implements the same API contract (`docs/api-contract.md`
+Every TanzaniaGeo SDK implements the same API contract ([`docs/api-contract.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/api-contract.md)
 in the data repository) and passes the same 433 shared test cases, so a query
 gives the same answer in Python, JavaScript, PHP and Dart.
 
 Data problems (a misspelled, missing or misplaced ward) are fixed in the
-dataset, not here. Please report them to the `tanzania-geo-data` repository
-with its *Data correction* issue template.
+dataset, not here. Please report them to the
+[tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose) repository with its
+_Data correction_ issue template.
 
 ## About the data
 
@@ -360,7 +363,8 @@ software applications.
 TanzaniaGeo is an independent community project. NBS does not endorse, own,
 maintain or sponsor it, and the records have not been checked one by one against
 a current official list. Open data-quality questions are listed in
-`docs/data-quality.md` in the `tanzania-geo-data` repository.
+[`docs/data-quality.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/data-quality.md) in the
+`tanzania-geo-data` repository.
 
 ## Development
 
@@ -379,6 +383,18 @@ uv venv && uv pip install -e . --group dev      # or: python -m venv .venv && pi
 | `python scripts/check_package.py` | Build sdist and wheel, check contents, install into a clean environment |
 
 `data/` and `src/tanzania_geo/_generated.py` are never edited by hand.
+
+## TanzaniaGeo repositories
+
+| Repository | What it is |
+|---|---|
+| [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) | The canonical dataset, the API contract and the cross-SDK checks |
+| [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js) | JavaScript and TypeScript SDK |
+| [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python) | Python SDK |
+| [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php) | PHP SDK |
+| [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) | Laravel integration |
+| [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart) | Dart and Flutter SDK |
+| [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) | Documentation and data explorer |
 
 ## Contributing
 
@@ -400,5 +416,5 @@ maintainer. See [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 Not yet granted. TanzaniaGeo is a free, community-driven project; a software
 license (MIT is proposed) and the terms for the data are still to be assigned.
-Their status is recorded in `LICENSING.md` in the `tanzania-geo-data`
-repository.
+Their status is recorded in [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
+the `tanzania-geo-data` repository.

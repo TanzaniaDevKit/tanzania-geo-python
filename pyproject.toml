@@ -30,6 +30,12 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.urls]
+Repository = "https://github.com/TanzaniaDevKit/tanzania-geo-python"
+Issues = "https://github.com/TanzaniaDevKit/tanzania-geo-python/issues"
+Changelog = "https://github.com/TanzaniaDevKit/tanzania-geo-python/blob/main/CHANGELOG.md"
+Dataset = "https://github.com/TanzaniaDevKit/tanzania-geo-data"
+
 [dependency-groups]
 dev = [
     "build>=1.2",

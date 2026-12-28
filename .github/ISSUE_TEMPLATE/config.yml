@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A wrong, missing or misplaced place name
+    url: https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose
+    about: Data problems are fixed in the canonical dataset. Please report them in tanzania-geo-data.
+  - name: Report a security problem privately
+    url: https://github.com/TanzaniaDevKit/tanzania-geo-python/security/advisories/new
+    about: Please do not open a public issue for a security problem.
