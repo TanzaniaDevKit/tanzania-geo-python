@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement or a new feature for the Python SDK
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Behaviour shared by every TanzaniaGeo SDK is defined by the API contract in the tanzania-geo-data repository. A request that changes it is still welcome here; it will be moved there if needed.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task or problem behind the request, in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds you have considered

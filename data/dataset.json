@@ -1,0 +1,85 @@
+{
+  "name": "TanzaniaGeo canonical dataset",
+  "dataset_version": "0.1.0",
+  "schema_version": "1.0.0",
+  "release_status": "draft - not reviewed, not published",
+  "country_code": "TZ",
+  "levels": [
+    "region",
+    "district",
+    "ward"
+  ],
+  "import_date": "2026-12-26",
+  "last_updated": "2026-12-29",
+  "source": {
+    "id": "SRC-001",
+    "filename": "tanzania_locations.csv",
+    "path": "data/source/tanzania_locations.csv",
+    "sha256": "628c83ac66ab162400bdac81844aacad177fb37839f04c8af063b3f61841a11e",
+    "description": "Three-column CSV (region, district, ward) compiled for the TanzaniaGeo project.",
+    "origin": "Compiled by consulting geographical information published in National Bureau of Statistics (NBS) books and publications.",
+    "official": false
+  },
+  "license": {
+    "data": {
+      "spdx": null,
+      "status": "unresolved",
+      "note": "The dataset was compiled by consulting National Bureau of Statistics (NBS) books and publications. The terms for redistributing that information have not been independently verified, and no data license has been assigned. See LICENSING.md."
+    },
+    "tooling": {
+      "spdx": null,
+      "status": "proposed MIT, not yet granted",
+      "note": "Applies to scripts, schemas and tests only, once approved."
+    }
+  },
+  "attribution": "Compiled by consulting geographical information published in National Bureau of Statistics (NBS) books and publications. Formal attribution requirements have not been determined.",
+  "record_counts": {
+    "regions": 31,
+    "districts": 154,
+    "wards": 4080,
+    "total": 4265
+  },
+  "data_quality": {
+    "source_data_rows": 4083,
+    "quarantined_rows": 2,
+    "duplicate_rows_collapsed": 1,
+    "record_corrections": 3,
+    "anomalies_by_severity": {
+      "error": 3,
+      "warning": 8,
+      "info": 98
+    },
+    "unresolved_errors": 0,
+    "open_for_verification": 8
+  },
+  "files": {
+    "data/generated/regions.json": {
+      "sha256": "843add5c703e7b1cd05be73d1f144fd569d446a76d43fbf717a4f545e20c423f",
+      "bytes": 3300
+    },
+    "data/generated/districts.json": {
+      "sha256": "e27db0b006ae22f7f967920b61fe606af2c641bca538a4b1df38a6fb593de187",
+      "bytes": 24212
+    },
+    "data/generated/wards.json": {
+      "sha256": "b754fc7f8f15e4413109e0a5a2e6039e206ab8fe680a135da4eedf872abfb32b",
+      "bytes": 852486
+    },
+    "data/generated/locations.json": {
+      "sha256": "4dc31e61f1ce3eba8deee46ec657521b2b6646d3124c03d39bd567914e2ea0bd",
+      "bytes": 879992
+    },
+    "data/generated/csv/regions.csv": {
+      "sha256": "efc9157f194a3d46daf6a3a65a393bbc4e73cea07524b837a18909ac86d75a80",
+      "bytes": 763
+    },
+    "data/generated/csv/districts.csv": {
+      "sha256": "f77af6878e6bcf7b4b7aa468f55476c8ba67bfc98cdf621148dcbcd669d1308f",
+      "bytes": 8223
+    },
+    "data/generated/csv/wards.csv": {
+      "sha256": "6b8b021d705672cad4d0fec72de4bd6e5ceab69c183e1c8c5f43e741a9150a2d",
+      "bytes": 371175
+    }
+  }
+}

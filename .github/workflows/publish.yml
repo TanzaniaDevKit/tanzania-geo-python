@@ -1,0 +1,63 @@
+name: Publish
+
+# Runs only when a person publishes a GitHub release. Uses PyPI trusted
+# publishing (OIDC): there is no PyPI token in this repository.
+#
+# While pyproject.toml carries the "Private :: Do Not Upload" classifier, PyPI
+# rejects the upload. That classifier is removed deliberately, by the
+# maintainer, for the first release.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . --group dev
+      - name: Release tag matches package version
+        run: |
+          version="$(python -c 'import tanzania_geo; print(tanzania_geo.__version__)')"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version" >&2
+            exit 1
+          fi
+      - name: All checks
+        run: |
+          python scripts/sync_data.py --verify
+          python scripts/generate_data.py --check
+          ruff check .
+          ruff format --check .
+          mypy
+          python -m pytest
+          python scripts/check_package.py
+      - name: Build distributions
+        run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,25 @@
+name: Bug report
+description: The library returns something wrong, fails to install, or types are incorrect
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead.
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Package version, Python version and operating system
+      placeholder: tanzania-geo 0.1.0, Python 3.13, Ubuntu 24.04
