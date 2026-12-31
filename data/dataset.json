@@ -10,7 +10,7 @@
     "ward"
   ],
   "import_date": "2026-12-26",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-31",
   "source": {
     "id": "SRC-001",
     "filename": "tanzania_locations.csv",
@@ -27,9 +27,9 @@
       "note": "The dataset was compiled by consulting National Bureau of Statistics (NBS) books and publications. The terms for redistributing that information have not been independently verified, and no data license has been assigned. See LICENSING.md."
     },
     "tooling": {
-      "spdx": null,
-      "status": "proposed MIT, not yet granted",
-      "note": "Applies to scripts, schemas and tests only, once approved."
+      "spdx": "MIT",
+      "status": "granted",
+      "note": "Applies to the scripts, schemas, tests and their documentation only. It does not cover the dataset."
     }
   },
   "attribution": "Compiled by consulting geographical information published in National Bureau of Statistics (NBS) books and publications. Formal attribution requirements have not been determined.",

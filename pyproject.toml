@@ -7,6 +7,10 @@ name = "tanzania-geo"
 dynamic = ["version"]
 description = "Tanzania's regions, districts and wards as an offline, typed lookup library."
 readme = "README.md"
+# The MIT License covers the software. The embedded dataset is not covered by
+# it; DATA-NOTICE.md travels with the package and says so.
+license = "MIT"
+license-files = ["LICENSE", "DATA-NOTICE.md"]
 authors = [{ name = "Fikiri SM" }]
 requires-python = ">=3.10"
 dependencies = []
@@ -53,7 +57,7 @@ path = "src/tanzania_geo/_version.py"
 packages = ["src/tanzania_geo"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/data", "/scripts", "/README.md", "/CHANGELOG.md", "/pyproject.toml"]
+include = ["/src", "/tests", "/data", "/scripts", "/README.md", "/CHANGELOG.md", "/LICENSE", "/DATA-NOTICE.md", "/pyproject.toml"]
 
 # Versions of the canonical dataset and API contract embedded in this package.
 # Checked against data/ by `scripts/sync_data.py --verify`.

@@ -408,13 +408,17 @@ where each kind of change belongs.
 
 Nothing is published automatically, and nothing has been published yet.
 `pyproject.toml` carries the classifier `Private :: Do Not Upload`, which makes
-PyPI reject any upload. The first release needs the data and software licenses
-to be assigned, that classifier removed, and a GitHub release published by a
-maintainer. See [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
+PyPI reject any upload. The first release needs the status of the bundled dataset
+to be settled (the MIT License of the software does not cover it), that
+classifier removed, and a GitHub release published by a maintainer. See [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 ## License
 
-Not yet granted. TanzaniaGeo is a free, community-driven project; a software
-license (MIT is proposed) and the terms for the data are still to be assigned.
-Their status is recorded in [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
-the `tanzania-geo-data` repository.
+The software in this repository is released under the [MIT License](https://github.com/TanzaniaDevKit/tanzania-geo-python/blob/main/LICENSE).
+Copyright (c) 2026 Fikiri SM.
+
+**The MIT License does not cover the geographical dataset** embedded in this
+package. No license has been assigned to the dataset. Its source attribution and
+status are in [DATA-NOTICE.md](https://github.com/TanzaniaDevKit/tanzania-geo-python/blob/main/DATA-NOTICE.md), and
+[`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
+the `tanzania-geo-data` repository records what is still to be settled.

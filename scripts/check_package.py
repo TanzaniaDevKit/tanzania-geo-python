@@ -87,17 +87,30 @@ def main() -> None:
         with zipfile.ZipFile(wheel) as archive:
             names = set(archive.namelist())
             metadata = archive.read(f"tanzania_geo-{version}.dist-info/METADATA").decode()
+            notice = " ".join(
+                archive.read(f"tanzania_geo-{version}.dist-info/licenses/DATA-NOTICE.md")
+                .decode()
+                .split()
+            )
         code = {name for name in names if ".dist-info/" not in name}
+        licenses = {name.rsplit("/", 1)[1] for name in names if ".dist-info/licenses/" in name}
+        assert licenses == {"LICENSE", "DATA-NOTICE.md"}, f"wheel license files: {sorted(licenses)}"
+        assert "License-Expression: MIT" in metadata, "the wheel does not declare the MIT license"
+        assert "does not cover the dataset" in notice
+        assert "National Bureau of Statistics" in notice
         assert code == WHEEL_FILES, f"unexpected wheel contents: {sorted(code ^ WHEEL_FILES)}"
         assert "Requires-Dist" not in metadata, "the wheel declares a runtime dependency"
         assert "Requires-Python: >=3.10" in metadata
         print(f"ok  wheel holds exactly {len(code)} package files and no runtime dependencies")
+        print("ok  wheel carries LICENSE (MIT) and DATA-NOTICE.md (MIT does not cover the dataset)")
 
         with tarfile.open(sdist) as archive:
             members = {name.split("/", 1)[1] for name in archive.getnames() if "/" in name}
         for required in (
             "pyproject.toml",
             "README.md",
+            "LICENSE",
+            "DATA-NOTICE.md",
             "src/tanzania_geo/__init__.py",
             "tests/test_contract.py",
             "data/contract.json",

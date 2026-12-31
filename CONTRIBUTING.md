@@ -72,9 +72,9 @@ be changed to fetch a tagged release once one exists.
 
 A release is a deliberate step taken by a maintainer. Nothing publishes on its own.
 
-1. The data license is resolved in the data repository.
-2. In `pyproject.toml`: remove the `Private :: Do Not Upload` classifier and add
-   `license` and `license-files`. Add the `LICENSE` file.
+1. The status of the bundled dataset is settled in the data repository, and
+   `DATA-NOTICE.md` says so. The MIT License of the software does not cover it.
+2. In `pyproject.toml`: remove the `Private :: Do Not Upload` classifier.
 3. Update `src/tanzania_geo/_version.py` and `CHANGELOG.md`; run every check.
 4. Commit, tag `v<version>`, push, and publish a GitHub release for the tag.
 

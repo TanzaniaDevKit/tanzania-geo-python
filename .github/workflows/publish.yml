@@ -6,6 +6,10 @@ name: Publish
 # While pyproject.toml carries the "Private :: Do Not Upload" classifier, PyPI
 # rejects the upload. That classifier is removed deliberately, by the
 # maintainer, for the first release.
+#
+# The package embeds the TanzaniaGeo dataset, which the MIT License of the
+# software does not cover. The workflow also refuses while the dataset metadata
+# vendored in data/dataset.json records the data license as unresolved.
 
 on:
   release:
@@ -33,6 +37,14 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package version $version" >&2
             exit 1
           fi
+      - name: The license of the bundled dataset is resolved
+        run: |
+          python - <<'PY'
+          import json, sys
+          data = json.load(open("data/dataset.json", encoding="utf-8"))["license"]["data"]
+          if data["status"] != "resolved" or not isinstance(data["spdx"], str):
+              sys.exit(f'The license of the bundled dataset is not resolved (data/dataset.json says "{data["status"]}"). The MIT License of the software does not cover the dataset.')
+          PY
       - name: All checks
         run: |
           python scripts/sync_data.py --verify
